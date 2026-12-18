@@ -24,7 +24,7 @@ use Spatie\LaravelPdf\Facades\Pdf;
 
 Pdf::view('pdfs.invoice', ['invoice' => $invoice])
     ->format('a4')
-    ->save('invoice.pdf')
+    ->save('invoice.pdf');
 ```
 
 This will render the Blade view `pdfs.invoice` with the given data and save it as a PDF file.
@@ -49,6 +49,7 @@ You can use also test your PDFs:
 
 ```php
 use Spatie\LaravelPdf\Facades\Pdf;
+use Spatie\LaravelPdf\PdfBuilder;
 
 it('can render an invoice', function () {
     Pdf::fake();
