@@ -99,3 +99,4 @@ The following custom drivers are maintained by the community and are not officia
 
 - [`bladepdf/spatie-laravel-pdf-driver`](https://github.com/bladepdf/spatie-laravel-pdf-driver): renders PDFs using BladePDF's managed Chromium API. A BladePDF account and API key are required.
 - [`nforst/fagus`](https://github.com/nforst/fagus): renders PDFs with a native engine written in Rust, without a browser. Install it with `composer require nforst/fagus`, then set `LARAVEL_PDF_DRIVER=fagus` or call `driver('fagus')`. Requires PHP 8.3 and Laravel 13. See [its laravel-pdf docs](https://github.com/nforst/fagus/blob/main/docs/laravel.md#use-fagus-with-spatielaravel-pdf).
+- [`fullbleed-engine/fullbleed`](https://github.com/fullbleed-engine/fullbleed-php) renders trusted Blade views locally with the Fullbleed Print executable. On PHP 8.2+ with Laravel 12 or 13, [install the driver](https://docs.fullbleed.dev/guides/php-pdf/#queue-a-blade-view) and call `driver('fullbleed')`.
