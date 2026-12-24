@@ -98,11 +98,13 @@ Configure the WeasyPrint driver options:
 'weasyprint' => [
     'binary' => env('LARAVEL_PDF_WEASYPRINT_BINARY', 'weasyprint'),
     'timeout' => 10,
+    'process_timeout' => 10,
 ],
 ```
 
 - **binary**: Path to the WeasyPrint binary. Defaults to `weasyprint` (found via `$PATH`).
-- **timeout**: Maximum time in seconds for PDF generation. Defaults to `10`.
+- **timeout**: Maximum time in seconds WeasyPrint may spend on each HTTP request. Defaults to `10`.
+- **process_timeout**: Maximum time in seconds the WeasyPrint process may run. Defaults to `10`. Set to `null` to disable the process timeout.
 
 ## DOMPDF Configuration
 

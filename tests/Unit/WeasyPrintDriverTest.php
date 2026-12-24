@@ -1,5 +1,6 @@
 <?php
 
+use Pontedilana\PhpWeasyPrint\AbstractGenerator;
 use Pontedilana\PhpWeasyPrint\Pdf;
 use Spatie\LaravelPdf\Drivers\WeasyPrintDriver;
 use Spatie\LaravelPdf\Enums\Format;
@@ -152,3 +153,33 @@ it('respects timeout config', function () {
 
     expect($options['timeout'])->toBe(684);
 });
+
+it('respects process timeout config', function () {
+    $driver = new WeasyPrintDriver(['process_timeout' => 684]);
+
+    expect(getWeasyPrintProcessTimeout(invade($driver)->buildWeasyPrint()))->toBe(684);
+});
+
+it('keeps the request timeout when a process timeout is configured', function () {
+    $driver = new WeasyPrintDriver(['timeout' => 123, 'process_timeout' => 30]);
+
+    $weasyPrint = invade($driver)->buildWeasyPrint();
+
+    expect($weasyPrint->getOptions()['timeout'])->toBe(123)
+        ->and(getWeasyPrintProcessTimeout($weasyPrint))->toBe(30);
+});
+
+it('can disable the process timeout', function () {
+    $driver = new WeasyPrintDriver(['process_timeout' => null]);
+
+    expect(getWeasyPrintProcessTimeout(invade($driver)->buildWeasyPrint()))->toBeNull();
+});
+
+function getWeasyPrintProcessTimeout(Pdf $pdf): ?int
+{
+    if (method_exists($pdf, 'getTimeout')) {
+        return $pdf->getTimeout();
+    }
+
+    return (new ReflectionProperty(AbstractGenerator::class, 'timeout'))->getValue($pdf);
+}

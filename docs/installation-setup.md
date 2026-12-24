@@ -155,6 +155,7 @@ return [
     'weasyprint' => [
         'binary' => env('LARAVEL_PDF_WEASYPRINT_BINARY', 'weasyprint'),
         'timeout' => 10,
+        'process_timeout' => 10,
     ],
 
     'chrome' => [

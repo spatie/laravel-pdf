@@ -52,11 +52,13 @@ The WeasyPrint driver accepts these configuration options in `config/laravel-pdf
 'weasyprint' => [
     'binary' => env('LARAVEL_PDF_WEASYPRINT_BINARY', 'weasyprint'),
     'timeout' => 10,
+    'process_timeout' => 10,
 ],
 ```
 
 - **binary**: Path to the WeasyPrint binary. Defaults to `weasyprint`, which uses the system `$PATH`.
-- **timeout**: Maximum time in seconds for PDF generation. Defaults to `10`.
+- **timeout**: Maximum time in seconds WeasyPrint may spend on each HTTP request. Defaults to `10`.
+- **process_timeout**: Maximum time in seconds the WeasyPrint process may run. Defaults to `10`. Set to `null` to disable the process timeout.
 
 ## Using WeasyPrint for specific PDFs only
 

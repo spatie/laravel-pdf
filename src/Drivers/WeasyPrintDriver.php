@@ -23,11 +23,26 @@ class WeasyPrintDriver implements PdfDriver
     protected function buildWeasyPrint(): Pdf
     {
         $options = $this->config;
+        $hasProcessTimeout = array_key_exists('process_timeout', $options);
+        $processTimeout = $options['process_timeout'] ?? null;
+        unset($options['process_timeout']);
 
         $binary = $this->resolveBinary($this->config['binary'] ?? null);
         unset($options['binary']);
 
-        return new Pdf($binary, $options);
+        $pdf = new Pdf($binary, $options);
+
+        if ($hasProcessTimeout) {
+            $requestTimeout = $pdf->getOptions()['timeout'] ?? null;
+
+            $pdf->setTimeout($processTimeout === null ? null : (int) $processTimeout);
+
+            if (($pdf->getOptions()['timeout'] ?? null) !== $requestTimeout) {
+                $pdf->setOption('timeout', $requestTimeout);
+            }
+        }
+
+        return $pdf;
     }
 
     protected function resolveBinary(?string $binary): string
