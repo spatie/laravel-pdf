@@ -11,6 +11,7 @@ use Illuminate\Foundation\Bus\PendingDispatch;
 use Illuminate\Http\Response;
 use Illuminate\Mail\Attachment;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\Support\Traits\Conditionable;
 use Illuminate\Support\Traits\Dumpable;
 use Illuminate\Support\Traits\Macroable;
@@ -28,6 +29,7 @@ use Spatie\LaravelPdf\Jobs\GeneratePdfJob;
 use Spatie\LaravelPdf\PostProcessing\EncryptPdf;
 use Spatie\LaravelPdf\PostProcessing\PdfPostProcessor;
 use Spatie\TemporaryDirectory\TemporaryDirectory;
+use Symfony\Component\HttpFoundation\HeaderUtils;
 
 class PdfBuilder implements Attachable, Responsable
 {
@@ -201,12 +203,7 @@ class PdfBuilder implements Attachable, Responsable
     {
         $this->name($downloadName);
 
-        $this->addHeaders([
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'inline; filename="'.$this->downloadName.'"',
-        ]);
-
-        return $this;
+        return $this->withContentDisposition(HeaderUtils::DISPOSITION_INLINE);
     }
 
     public function html(string $html): self
@@ -234,12 +231,7 @@ class PdfBuilder implements Attachable, Responsable
     {
         $this->downloadName ?: $this->name($downloadName ?? 'download');
 
-        $this->addHeaders([
-            'Content-Type' => 'application/pdf',
-            'Content-Disposition' => 'attachment; filename="'.$this->downloadName.'"',
-        ]);
-
-        return $this;
+        return $this->withContentDisposition(HeaderUtils::DISPOSITION_ATTACHMENT);
     }
 
     public function headers(array $headers): self
@@ -698,6 +690,42 @@ class PdfBuilder implements Attachable, Responsable
         return Attachment::fromData(fn () => $this->generatePdfContent())
             ->as($this->downloadName)
             ->withMime('application/pdf');
+    }
+
+    protected function withContentDisposition(string $disposition): self
+    {
+        return $this->addHeaders([
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => HeaderUtils::makeDisposition(
+                $disposition,
+                $this->downloadName,
+                $this->makeFilenameFallback($this->downloadName),
+            ),
+        ]);
+    }
+
+    protected function makeFilenameFallback(string $filename): string
+    {
+        $extension = pathinfo($filename, PATHINFO_EXTENSION);
+        $baseName = $extension === ''
+            ? $filename
+            : substr($filename, 0, -strlen($extension) - 1);
+
+        $baseName = $this->sanitizeFilenamePart($baseName);
+        $extension = $this->sanitizeFilenamePart($extension);
+
+        if ($baseName === '') {
+            $baseName = 'file';
+        }
+
+        return $extension === '' ? $baseName : "{$baseName}.{$extension}";
+    }
+
+    protected function sanitizeFilenamePart(string $part): string
+    {
+        $part = preg_replace('/[^\x20-\x7e]|[%\/\\\\]/', '', Str::ascii($part)) ?? '';
+
+        return trim($part);
     }
 
     protected function addHeaders(array $headers): self
