@@ -37,9 +37,13 @@ class FakePdfBuilder extends PdfBuilder
 
     public function toResponse($request): Response
     {
+        if (! $this->hasHeader('Content-Disposition')) {
+            $this->inline($this->downloadName);
+        }
+
         $this->respondedWithPdf[] = clone $this;
 
-        return new Response;
+        return new Response(DummyPdf::content(), 200, $this->responseHeaders);
     }
 
     public function generatePdfContent(): string

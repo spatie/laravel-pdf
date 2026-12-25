@@ -23,3 +23,11 @@ Route::get('download-pdf', function () {
 Route::get('download-nameless-pdf', function () {
     return pdf('test')->download();
 });
+
+Route::get('inline-pdf-with-cyrillic-name', function () {
+    return pdf('test')->inline('Инвентаризация-3.pdf');
+});
+
+Route::get('download-pdf-with-cyrillic-name', function () {
+    return pdf('test')->download('Инвентаризация-3.pdf');
+});
