@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-pdf` will be documented in this file.
 
+## 2.14.1 - 2026-12-26
+
+### What's Changed
+
+* Recommend Browsershot 5.6, which contains security fixes. If you use the Browsershot driver, run `composer update spatie/browsershot` and check that you get 5.6.0 or higher. https://github.com/spatie/laravel-pdf/pull/377
+* Correct the default of `write_options_to_file` on the installation page. It is `true`.
+* Correct the suggested chrome-php/chrome version to `^1.12`. The Chrome driver does not work with older versions.
+
+**Full Changelog**: https://github.com/spatie/laravel-pdf/compare/2.14.0...2.14.1
+
 ## 2.14.0 - 2026-10-05
 
 ### What's Changed
@@ -40,10 +50,10 @@ All notable changes to `laravel-pdf` will be documented in this file.
 
 ### What's Changed
 
-* Bump actions/checkout from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/353
+* Bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/353
 * Document Chromium header and footer caveats by @freekmurze in https://github.com/spatie/laravel-pdf/pull/359
-* Bump actions/setup-python from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/357
-* Bump actions/setup-node from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/356
+* Bump actions/setup-python from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/357
+* Bump actions/setup-node from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/356
 * Document BladePDF community driver by @bladepdf in https://github.com/spatie/laravel-pdf/pull/362
 * Fix typo in introduction.md regarding PDF testing by @mnaderian in https://github.com/spatie/laravel-pdf/pull/363
 * Parse the trailer dictionary by structure instead of a fixed byte window by @Bosun18 in https://github.com/spatie/laravel-pdf/pull/364
@@ -115,7 +125,7 @@ All notable changes to `laravel-pdf` will be documented in this file.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/330
+* Bump dependabot/fetch-metadata from 3.0.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/330
 * feat(chrome): implement chrome-php/chrome driver by @ycchuang99 in https://github.com/spatie/laravel-pdf/pull/332
 
 ### New Contributors
@@ -128,7 +138,7 @@ All notable changes to `laravel-pdf` will be documented in this file.
 
 ### What's Changed
 
-* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/324
+* Bump dependabot/fetch-metadata from 2.5.0 to 3.0.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/324
 * Implement toMailAttachment and Attachable on PdfBuilder by @QuentinGab in https://github.com/spatie/laravel-pdf/pull/327
 
 ### New Contributors
@@ -230,10 +240,10 @@ See the full [upgrade guide](https://github.com/spatie/laravel-pdf/blob/main/UPG
 ### What's Changed
 
 * Fix typo in alternatives.md regarding Chromium by @lienriviere in https://github.com/spatie/laravel-pdf/pull/277
-* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/293
-* Bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/290
-* Bump actions/setup-node from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/284
-* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/283
+* Bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/293
+* Bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/290
+* Bump actions/setup-node from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/284
+* Bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/283
 * Add PHP 8.4 to test matrix, add PR trigger by @freekbot in https://github.com/spatie/laravel-pdf/pull/296
 * Fix defaults not being preserved in queue:work by @freekmurze in https://github.com/spatie/laravel-pdf/pull/298
 
@@ -252,7 +262,7 @@ See the full [upgrade guide](https://github.com/spatie/laravel-pdf/blob/main/UPG
 * Update config publish tag in configuration.md by @acip in https://github.com/spatie/laravel-pdf/pull/273
 * Update issue template by @AlexVanderbist in https://github.com/spatie/laravel-pdf/pull/274
 * feat: add global 'no sandbox' option by @EvanSchleret in https://github.com/spatie/laravel-pdf/pull/276
-* Bump actions/setup-node from 4 to 5 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/275
+* Bump actions/setup-node from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/275
 
 ### New Contributors
 
@@ -278,11 +288,11 @@ See the full [upgrade guide](https://github.com/spatie/laravel-pdf/blob/main/UPG
 
 ### What's Changed
 
-* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/267
-* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/262
+* Bump aglipanci/laravel-pint-action from 2.5 to 2.6 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/267
+* Bump stefanzweifel/git-auto-commit-action from 5 to 6 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/262
 * docs: add example using withBrowsershot to disable web security and allow local file access. by @nick322 in https://github.com/spatie/laravel-pdf/pull/268
 * feat: add configuration support for browsershot binary paths by @A909M in https://github.com/spatie/laravel-pdf/pull/270
-* Bump actions/checkout from 4 to 5 by @dependabot[bot] in https://github.com/spatie/laravel-pdf/pull/271
+* Bump actions/checkout from 4 to 5 by @dependabot\[bot\] in https://github.com/spatie/laravel-pdf/pull/271
 
 ### New Contributors
 
