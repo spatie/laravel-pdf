@@ -141,9 +141,15 @@ return [
         'binary' => env('LARAVEL_PDF_WEASYPRINT_BINARY', 'weasyprint'),
 
         /*
-         * The timeout (default = 10 seconds)
+         * Timeout for WeasyPrint's HTTP requests, in seconds.
          */
         'timeout' => 10,
+
+        /*
+         * Maximum number of seconds the WeasyPrint process may run.
+         * Set to null to disable the process timeout.
+         */
+        'process_timeout' => 10,
     ],
 
     /*
