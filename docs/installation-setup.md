@@ -21,6 +21,8 @@ The Browsershot driver requires the `spatie/browsershot` package:
 composer require spatie/browsershot
 ```
 
+We recommend using version 5.6 or higher of Browsershot, because it contains security fixes.
+
 You'll also need to install the required dependencies for Browsershot to work. You can find the instructions [here](https://spatie.be/docs/browsershot/v4/requirements).
 
 ### Cloudflare driver
@@ -138,7 +140,7 @@ return [
         'node_modules_path' => env('LARAVEL_PDF_NODE_MODULES_PATH'),
         'bin_path' => env('LARAVEL_PDF_BIN_PATH'),
         'temp_path' => env('LARAVEL_PDF_TEMP_PATH'),
-        'write_options_to_file' => env('LARAVEL_PDF_WRITE_OPTIONS_TO_FILE', false),
+        'write_options_to_file' => env('LARAVEL_PDF_WRITE_OPTIONS_TO_FILE', true),
         'no_sandbox' => env('LARAVEL_PDF_NO_SANDBOX', false),
     ],
 
